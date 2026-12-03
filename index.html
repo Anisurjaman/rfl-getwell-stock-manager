@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#146c43">
+<meta name="description" content="RFL Get Well Stock Manager - Offline stock management">
+<link rel="manifest" href="manifest.webmanifest">
+<title>RFL Get Well Stock Manager</title>
+<style>
+:root{--green:#146c43;--dark:#0d5031;--bg:#f3f7f4;--red:#c62828;--orange:#ef8c00;--blue:#1769aa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#17231c}
+header{background:var(--green);color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+header h1{font-size:21px;margin:0}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+main{max-width:850px;margin:auto;padding:14px 12px 90px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat{background:white;border-radius:14px;padding:14px;box-shadow:0 1px 5px #0001}.stat small{color:#627067}.stat strong{display:block;font-size:24px;margin-top:5px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+button,.tab{border:0;border-radius:11px;padding:13px 10px;font-size:15px;font-weight:700;cursor:pointer}
+.tab{background:#e1ebe4;color:#214b35}.tab.active{background:var(--green);color:white}
+.panel{background:white;padding:16px;border-radius:15px;box-shadow:0 1px 5px #0001;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:650;margin:11px 0 5px}
+input,select{width:100%;padding:13px;border:1px solid #ccd8cf;border-radius:10px;font-size:16px;background:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.primary{background:var(--green);color:white;width:100%;margin-top:14px}.secondary{background:#e6eee8;color:#214b35}.danger{background:#ffebee;color:var(--red)}
+.item{padding:13px 0;border-bottom:1px solid #edf1ee}.item:last-child{border:0}
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:start}.item strong{font-size:16px}.muted{font-size:13px;color:#65736a;margin-top:4px}
+.qty{font-size:18px;font-weight:800;color:var(--green);white-space:nowrap}.low{color:var(--red)}
+.actions{display:flex;gap:8px;margin-top:9px}.actions button{flex:1;padding:9px;font-size:13px}
+.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#fff4dc;color:#785000;font-size:13px;margin-bottom:12px}
+.empty{text-align:center;color:#718078;padding:24px 8px}
+footer{text-align:center;color:#77847b;font-size:12px;padding:12px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}nav{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>RFL Get Well</h1><p>Stock Management • অফলাইন স্টক হিসাব</p></header>
+<main>
+<div id="installNote" class="notice hidden">এই অ্যাপটি মোবাইলের Home Screen-এ যোগ করতে ব্রাউজারের মেনু থেকে “Add to Home screen” চাপুন।</div>
+<section class="stats">
+ <div class="stat"><small>মোট পণ্য</small><strong id="totalProducts">০</strong></div>
+ <div class="stat"><small>মোট স্টক (ইউনিট)</small><strong id="totalQty">০</strong></div>
+ <div class="stat"><small>কম স্টক</small><strong id="lowCount">০</strong></div>
+ <div class="stat"><small>আজকের বিক্রয়</small><strong id="todaySales">০</strong></div>
+</section>
+<nav>
+<button class="tab active" data-tab="stock">স্টক</button>
+<button class="tab" data-tab="add">পণ্য যোগ</button>
+<button class="tab" data-tab="move">ক্রয় / বিক্রয়</button>
+<button class="tab" data-tab="history">হিসাব</button>
+<button class="tab" data-tab="backup">ব্যাকআপ</button>
+</nav>
+
+<section id="stock" class="panel">
+<h2>বর্তমান স্টক</h2>
+<input id="search" placeholder="পণ্যের নাম বা কোড লিখে খুঁজুন">
+<div id="stockList"></div>
+</section>
+
+<section id="add" class="panel hidden">
+<h2>নতুন পণ্য যোগ করুন</h2>
+<label>পণ্যের নাম *</label><input id="pName" placeholder="যেমন: Get Well Product">
+<div class="row">
+<div><label>পণ্য কোড</label><input id="pCode" placeholder="কোড"></div>
+<div><label>প্রাথমিক স্টক</label><input id="pQty" type="number" min="0" value="0"></div>
+</div>
+<div class="row">
+<div><label>ক্রয় মূল্য (প্রতি ইউনিট)</label><input id="pBuy" type="number" min="0" step="0.01" placeholder="0"></div>
+<div><label>বিক্রয় মূল্য (প্রতি ইউনিট)</label><input id="pSell" type="number" min="0" step="0.01" placeholder="0"></div>
+</div>
+<label>কম স্টকের সতর্কসীমা</label><input id="pMin" type="number" min="0" value="5">
+<button class="primary" id="saveProduct">পণ্য সংরক্ষণ করুন</button>
+</section>
+
+<section id="move" class="panel hidden">
+<h2>ক্রয় / বিক্রয় এন্ট্রি</h2>
+<label>পণ্য নির্বাচন করুন</label><select id="moveProduct"><option value="">পণ্য নির্বাচন করুন</option></select>
+<div class="row">
+<div><label>ধরন</label><select id="moveType"><option value="in">ক্রয় (স্টক বাড়বে)</option><option value="out">বিক্রয় (স্টক কমবে)</option></select></div>
+<div><label>পরিমাণ *</label><input id="moveQty" type="number" min="1" value="1"></div>
+</div>
+<label>প্রতি ইউনিট মূল্য (ঐচ্ছিক)</label><input id="movePrice" type="number" min="0" step="0.01" placeholder="টাকা">
+<label>বিবরণ (ঐচ্ছিক)</label><input id="moveNote" placeholder="যেমন: কাস্টমারের নাম / চালান">
+<button class="primary" id="saveMove">এন্ট্রি সংরক্ষণ করুন</button>
+</section>
+
+<section id="history" class="panel hidden">
+<h2>ক্রয়-বিক্রয়ের হিসাব</h2><div id="historyList"></div>
+</section>
+
+<section id="backup" class="panel hidden">
+<h2>ডাটা ব্যাকআপ ও রিস্টোর</h2>
+<p class="muted">মোবাইলের ব্রাউজারে ডাটা সংরক্ষিত থাকবে। ফোন/ব্রাউজার পরিবর্তনের আগে ব্যাকআপ রাখুন।</p>
+<button class="primary" id="exportBtn">ব্যাকআপ ডাউনলোড করুন</button>
+<label>ব্যাকআপ ফাইল থেকে ডাটা ফিরিয়ে আনুন</label><input id="restoreFile" type="file" accept=".json,application/json">
+<button class="primary secondary" id="restoreBtn">রিস্টোর করুন</button>
+<button class="primary danger" id="clearBtn">সব ডাটা মুছে ফেলুন</button>
+</section>
+<footer>RFL Get Well Stock Manager • আপনার ডাটা এই ডিভাইসেই সংরক্ষিত</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='rfl_getwell_stock_v1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],moves:[]}}catch(e){return {products:[],moves:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function bn(n){return Number(n||0).toLocaleString('bn-BD')}
+function money(n){return Number(n||0).toLocaleString('bn-BD',{maximumFractionDigits:2})}
+function dateStr(t){return new Date(t).toLocaleString('bn-BD')}
+function stock(p){return Number(p.qty||0)}
+function render(){
+ $('totalProducts').textContent=bn(db.products.length);
+ $('totalQty').textContent=bn(db.products.reduce((a,p)=>a+stock(p),0));
+ $('lowCount').textContent=bn(db.products.filter(p=>stock(p)<=Number(p.min||0)).length);
+ const today=new Date().toDateString();
+ $('todaySales').textContent=bn(db.moves.filter(m=>m.type==='out'&&new Date(m.time).toDateString()===today).reduce((a,m)=>a+m.qty,0));
+ const q=$('search').value.trim().toLowerCase();
+ const list=db.products.filter(p=>(p.name+' '+(p.code||'')).toLowerCase().includes(q));
+ $('stockList').innerHTML=list.length?list.map(p=>`<div class="item"><div class="itemtop"><div><strong>${esc(p.name)}</strong><div class="muted">কোড: ${esc(p.code||'—')} • সতর্কসীমা: ${bn(p.min)}</div></div><div class="qty ${stock(p)<=Number(p.min||0)?'low':''}">${bn(stock(p))} ইউনিট</div></div><div class="muted">ক্রয়: ৳${money(p.buy)} • বিক্রয়: ৳${money(p.sell)}</div><div class="actions"><button class="secondary" onclick="quickMove('${p.id}','in')">ক্রয় +</button><button class="secondary" onclick="quickMove('${p.id}','out')">বিক্রয় −</button><button class="danger" onclick="deleteProduct('${p.id}')">মুছুন</button></div></div>`).join(''):'<div class="empty">কোনো পণ্য পাওয়া যায়নি। “পণ্য যোগ” থেকে শুরু করুন।</div>';
+ $('moveProduct').innerHTML='<option value="">পণ্য নির্বাচন করুন</option>'+db.products.map(p=>`<option value="${p.id}">${esc(p.name)} (${bn(stock(p))})</option>`).join('');
+ const moves=[...db.moves].sort((a,b)=>b.time-a.time);
+ $('historyList').innerHTML=moves.length?moves.map(m=>{const p=db.products.find(x=>x.id===m.pid);return `<div class="item"><div class="itemtop"><strong>${esc(p?.name||'মুছে ফেলা পণ্য')}</strong><span class="${m.type==='in'?'qty':'low'}">${m.type==='in'?'ক্রয় +':'বিক্রয় −'} ${bn(m.qty)}</span></div><div class="muted">${dateStr(m.time)} • ৳${money(m.price)} ${m.note?'• '+esc(m.note):''}</div></div>`}).join(''):'<div class="empty">এখনো কোনো ক্রয় বা বিক্রয়ের হিসাব নেই।</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['stock','add','move','history','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+$('search').addEventListener('input',render);
+$('saveProduct').onclick=()=>{let name=$('pName').value.trim();if(!name)return alert('পণ্যের নাম লিখুন।');let code=$('pCode').value.trim();if(code&&db.products.some(p=>p.code.toLowerCase()===code.toLowerCase()))return alert('এই কোডটি আগে ব্যবহার হয়েছে।');db.products.push({id:uid(),name,code,qty:Math.max(0,Number($('pQty').value)||0),buy:Number($('pBuy').value)||0,sell:Number($('pSell').value)||0,min:Math.max(0,Number($('pMin').value)||0)});['pName','pCode','pBuy','pSell'].forEach(id=>$(id).value='');$('pQty').value=0;$('pMin').value=5;save();alert('পণ্য সংরক্ষণ হয়েছে।');};
+$('saveMove').onclick=()=>{let pid=$('moveProduct').value,qty=Number($('moveQty').value),type=$('moveType').value;if(!pid)return alert('পণ্য নির্বাচন করুন।');if(!Number.isInteger(qty)||qty<1)return alert('সঠিক পরিমাণ লিখুন।');let p=db.products.find(x=>x.id===pid);if(type==='out'&&qty>stock(p))return alert('পর্যাপ্ত স্টক নেই। বর্তমান স্টক: '+stock(p));p.qty+=type==='in'?qty:-qty;db.moves.push({id:uid(),pid,type,qty,price:Number($('movePrice').value)||0,note:$('moveNote').value.trim(),time:Date.now()});$('moveQty').value=1;$('movePrice').value='';$('moveNote').value='';save();alert('এন্ট্রি সংরক্ষণ হয়েছে।');};
+function quickMove(pid,type){$('moveProduct').value=pid;$('moveType').value=type;document.querySelector('[data-tab="move"]').click();$('moveQty').focus()}
+function deleteProduct(id){if(!confirm('পণ্যটি মুছে ফেলবেন? আগের হিসাব থাকবে।'))return;db.products=db.products.filter(p=>p.id!==id);save()}
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({...db,backupAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RFL_GetWell_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('restoreBtn').onclick=()=>{let f=$('restoreFile').files[0];if(!f)return alert('আগে ব্যাকআপ ফাইল নির্বাচন করুন।');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.products)||!Array.isArray(d.moves))throw Error();if(!confirm('বর্তমান ডাটা বদলে ব্যাকআপের ডাটা ফিরিয়ে আনবেন?'))return;db={products:d.products,moves:d.moves};save();alert('রিস্টোর সম্পন্ন হয়েছে।')}catch(e){alert('ফাইলটি সঠিক ব্যাকআপ নয়।')}};r.readAsText(f)};
+$('clearBtn').onclick=()=>{if(confirm('সত্যিই সব পণ্য ও হিসাব মুছে ফেলবেন? এই কাজ ফেরানো যাবে না।')&&confirm('শেষবার নিশ্চিত করুন: সব ডাটা মুছে যাবে।')){db={products:[],moves:[]};save();alert('সব ডাটা মুছে ফেলা হয়েছে।')}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if(!window.matchMedia('(display-mode: standalone)').matches)$('installNote').classList.remove('hidden');
+render();
+</script>
+</body></html>
