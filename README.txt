@@ -1,15 +1,19 @@
-RFL Get Well Dealer Manager
+RFL Get Well Dealer Manager - PWA package
 
-ফাইল:
-- index.html: মূল সফটওয়্যার
-- sw.js: অফলাইন ক্যাশ
-- manifest.webmanifest: মোবাইলে ইনস্টল
-- icon.svg: অ্যাপ আইকন
+Files:
+- index.html: app and product-wise reports
+- manifest.webmanifest: install information
+- sw.js: offline cache/service worker
+- icons/: generic green GW app icons (RFL logo intentionally omitted)
 
-GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root)
+GitHub Pages update:
+1. Extract this ZIP.
+2. Upload/replace index.html in the repository root.
+3. Also upload manifest.webmanifest, sw.js, and the complete icons folder to the repository root.
+4. Commit changes and wait for GitHub Pages to publish.
+5. Open the site in Chrome, refresh it, then use Chrome menu > Install app / Add to Home screen if offered.
 
-গুরুত্বপূর্ণ:
-- প্রথমবার ইন্টারনেট দিয়ে খুলুন; এরপর সার্ভিস ওয়ার্কার ক্যাশ করলে অফলাইনে চলবে।
-- ডেটা একই ডিভাইসের একই ব্রাউজারের localStorage-এ থাকে। নিয়মিত Backup ডাউনলোড করুন।
-- Excel রিপোর্ট CSV ফরম্যাটে ডাউনলোড হয়; Excel-এ খোলা যাবে। PDF-এর জন্য Print > Save as PDF ব্যবহার করুন।
-- এটি একক ব্যবহারকারীর স্থানীয় হিসাব সফটওয়্যার; অনলাইন ক্লাউড সিঙ্ক নেই।
+Data safety:
+The app keeps data in the same browser's local storage. Keep downloading JSON backups. Do not clear browser storage or uninstall before making a backup.
+
+Note: Install availability depends on Chrome/device criteria and may not appear immediately. The app remains usable in the browser.
