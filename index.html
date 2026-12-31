@@ -59,7 +59,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section class="page" id="purchase"><h2>পণ্য ক্রয়</h2><div class="panel"><form id="purchaseForm"><div class="fields"><div><label>পণ্য</label><select name="product" id="purchaseProduct" required></select></div><div><label>পরিমাণ</label><input name="qty" type="number" min="1" step="1" required></div><div><label>প্রতি ইউনিট ক্রয়মূল্য</label><input name="cost" type="number" min="0" step=".01" required></div><div><label>তারিখ</label><input name="date" type="date" required></div><div><label>নোট</label><input name="note"></div></div><button class="primary">ক্রয় সংরক্ষণ</button></form></div><div class="panel"><h3>ক্রয়ের হিসাব</h3><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>পণ্য</th><th>পরিমাণ</th><th>দর</th><th>মোট</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div></section>
 <section class="page" id="sr"><h2>SR ব্যবস্থাপনা</h2><div class="panel"><h3>নতুন SR যোগ করুন</h3><form id="srForm"><div class="fields"><div><label>SR-এর নাম *</label><input name="name" required></div><div><label>মোবাইল</label><input name="mobile"></div><div><label>ঠিকানা / নোট</label><input name="address"></div><div><label>আগের পাওনা</label><input name="openingDue" type="number" min="0" step=".01" value="0"></div></div><button class="primary">SR সংরক্ষণ</button></form></div>
 <div class="panel"><h3>SR-কে টাকা জমা</h3><form id="paymentForm"><div class="fields"><div><label>SR</label><select name="sr" id="paymentSr" required></select></div><div><label>জমার পরিমাণ</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>তারিখ</label><input name="date" type="date" required></div><div><label>নোট</label><input name="note" placeholder="নগদ / ব্যাংক"></div></div><button class="primary">পেমেন্ট সংরক্ষণ</button></form></div>
-<div class="panel"><h3>SR তালিকা ও পাওনা</h3><div class="tablewrap"><table><thead><tr><th>নাম</th><th>মোবাইল</th><th>আগের পাওনা</th><th>মোট মাল দেওয়া</th><th>জমা</th><th>বর্তমান পাওনা</th></tr></thead><tbody id="srRows"></tbody></table></div></div></section>
+<div class="panel"><h3>SR তালিকা ও চলতি পাওনা</h3><div class="tablewrap"><table><thead><tr><th>নাম</th><th>মোবাইল</th><th>আগের পাওনা</th><th>চলতি মাল/বিক্রি</th><th>মোট পাওনা</th><th>মোট জমা</th><th>বর্তমান বাকি</th></tr></thead><tbody id="srRows"></tbody></table></div></div>
+<div class="panel"><h3>পেমেন্টের বিস্তারিত ইতিহাস</h3><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>SR</th><th>জমার পরিমাণ</th><th>নোট / মাধ্যম</th><th>জমার পর বাকি</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div></section>
 <section class="page" id="issue"><h2>সকালে SR-কে মাল দিন</h2><div class="notice">মাল দেওয়ার সঙ্গে সঙ্গে ডিলারের স্টক কমবে। আপনার নির্ধারিত প্রতি ইউনিট রেট অনুযায়ী হিসাব হবে।</div><div class="panel"><form id="issueForm"><div class="fields"><div><label>SR</label><select name="sr" id="issueSr" required></select></div><div><label>পণ্য</label><select name="product" id="issueProduct" required></select></div><div><label>পরিমাণ</label><input name="qty" type="number" min="1" step="1" required></div><div><label>আপনার নির্ধারিত প্রতি ইউনিট রেট</label><input name="rate" type="number" min="0" step=".01" required></div><div><label>তারিখ</label><input name="date" type="date" required></div><div><label>নোট</label><input name="note"></div></div><button class="primary">মাল দেওয়ার হিসাব সংরক্ষণ</button></form></div>
 <div class="panel"><h3>মাল দেওয়ার তালিকা</h3><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>SR</th><th>পণ্য</th><th>দেওয়া</th><th>ফেরত</th><th>নেট</th><th>রেট</th><th>মোট</th><th>লাভ</th></tr></thead><tbody id="issueRows"></tbody></table></div></div></section>
 <section class="page" id="returns"><h2>বিকেলে মাল ফেরত</h2><div class="notice">ফেরত দেওয়া মাল আবার ডিলারের স্টকে যোগ হবে। ফেরত পরিমাণের টাকা ও লাভ হিসাব থেকে বাদ যাবে।</div><div class="panel"><form id="returnForm"><div class="fields"><div><label>সকালের মাল দেওয়ার এন্ট্রি</label><select name="issue" id="returnIssue" required></select></div><div><label>ফেরত পরিমাণ</label><input name="qty" type="number" min="1" step="1" required></div><div><label>তারিখ</label><input name="date" type="date" required></div><div><label>নোট</label><input name="note"></div></div><button class="primary">ফেরত সংরক্ষণ</button></form></div><div class="panel"><h3>ফেরতের হিসাব</h3><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>SR</th><th>পণ্য</th><th>ফেরত</th><th>নোট</th></tr></thead><tbody id="returnRows"></tbody></table></div></div></section>
@@ -70,7 +71,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </main>
 <script>
 'use strict';
-const KEY='rflGetWellDealerManager_v3_clean';
+const KEY='rflGetWellDealerManager_v4';
 const $=id=>document.getElementById(id);
 const today=()=>new Date().toISOString().slice(0,10);
 const money=n=>'৳ '+(Number(n)||0).toLocaleString('en-BD',{maximumFractionDigits:2});
@@ -87,14 +88,28 @@ function netIssue(i){return Math.max(0,Number(i.qty)-issuedReturn(i.id))}
 function issueTotal(i){return netIssue(i)*Number(i.rate)}
 function issueProfit(i){return netIssue(i)*(Number(i.rate)-Number(product(i.productId)?.cost||0))}
 function stock(p){return Number(p.opening||0)+db.purchases.filter(x=>x.productId===p.id).reduce((a,x)=>a+Number(x.qty),0)-db.issues.filter(x=>x.productId===p.id).reduce((a,x)=>a+Number(x.qty),0)+db.returns.filter(x=>db.issues.find(i=>i.id===x.issueId)?.productId===p.id).reduce((a,x)=>a+Number(x.qty),0)}
-function srTotals(s){let issued=db.issues.filter(i=>i.srId===s.id).reduce((a,i)=>a+issueTotal(i),0);let paid=db.payments.filter(p=>p.srId===s.id).reduce((a,p)=>a+Number(p.amount),0);return {issued,paid,due:Math.max(0,Number(s.openingDue||0)+issued-paid)}}
+function srTotals(s){
+ let issued=db.issues.filter(i=>i.srId===s.id).reduce((a,i)=>a+issueTotal(i),0);
+ let paid=db.payments.filter(p=>p.srId===s.id).reduce((a,p)=>a+Number(p.amount||0),0);
+ let previous=Number(s.openingDue||0), total=previous+issued;
+ return {previous,issued,total,paid,due:Math.max(0,total-paid)};
+}
 function setOptions(id,items,placeholder){let el=$(id),old=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+items.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');if(items.some(x=>x.id===old))el.value=old}
 function dateDefaults(){document.querySelectorAll('input[type=date]').forEach(x=>{if(!x.value && !['fromDate','toDate'].includes(x.id))x.value=today()})}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));renderAll()}));
 $('productForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.products.push({id:uid(),name:f.get('name').trim(),code:f.get('code').trim(),cost:+f.get('cost'),opening:+f.get('opening'),low:+f.get('low')});e.target.reset();e.target.low.value=5;save()};
 $('purchaseForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),p=product(f.get('product'));if(!p)return alert('পণ্য নির্বাচন করুন');db.purchases.unshift({id:uid(),productId:p.id,qty:+f.get('qty'),cost:+f.get('cost'),date:f.get('date'),note:f.get('note')});e.target.reset();dateDefaults();save()};
 $('srForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.srs.push({id:uid(),name:f.get('name').trim(),mobile:f.get('mobile'),address:f.get('address'),openingDue:+f.get('openingDue')});e.target.reset();save()};
-$('paymentForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),s=sr(f.get('sr'));if(!s)return alert('SR নির্বাচন করুন');if(+f.get('amount')>srTotals(s).due)return alert('জমার পরিমাণ বর্তমান পাওনার চেয়ে বেশি।');db.payments.unshift({id:uid(),srId:s.id,amount:+f.get('amount'),date:f.get('date'),note:f.get('note')});e.target.reset();dateDefaults();save()};
+$('paymentForm').onsubmit=e=>{
+ e.preventDefault();
+ let f=new FormData(e.target),s=sr(f.get('sr')),amount=Number(f.get('amount'));
+ if(!s)return alert('SR নির্বাচন করুন');
+ if(!Number.isFinite(amount)||amount<=0)return alert('সঠিক জমার পরিমাণ লিখুন।');
+ let balance=srTotals(s).due;
+ if(amount>balance+0.000001)return alert('জমার পরিমাণ বর্তমান পাওনার চেয়ে বেশি। বর্তমান বাকি: '+money(balance));
+ db.payments.unshift({id:uid(),srId:s.id,amount,date:f.get('date'),note:String(f.get('note')||'').trim()});
+ e.target.reset();dateDefaults();save();
+};
 $('issueForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),p=product(f.get('product'));if(!p)return alert('পণ্য নির্বাচন করুন');let q=+f.get('qty');if(q>stock(p))return alert('পর্যাপ্ত স্টক নেই। বর্তমান স্টক: '+stock(p));db.issues.unshift({id:uid(),srId:f.get('sr'),productId:p.id,qty:q,rate:+f.get('rate'),date:f.get('date'),note:f.get('note')});e.target.reset();dateDefaults();save()};
 $('returnForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),i=db.issues.find(x=>x.id===f.get('issue'));if(!i)return alert('এন্ট্রি নির্বাচন করুন');let q=+f.get('qty'),remaining=Number(i.qty)-issuedReturn(i.id);if(q>remaining)return alert('ফেরত পরিমাণ বাকি পরিমাণের বেশি। বাকি: '+remaining);db.returns.unshift({id:uid(),issueId:i.id,qty:q,date:f.get('date'),note:f.get('note')});e.target.reset();dateDefaults();save()};
 $('productSearch').oninput=renderProducts;$('stockSearch').oninput=renderStock;
@@ -104,7 +119,24 @@ function deleteProduct(id){if(db.purchases.some(x=>x.productId===id)||db.issues.
 function renderStock(){let q=($('stockSearch')?.value||'').toLowerCase(),list=db.products.filter(p=>(p.name+' '+p.code).toLowerCase().includes(q));$('stockRows').innerHTML=list.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.code)}</td><td>${stock(p)}</td><td>${money(p.cost)}</td><td>${money(stock(p)*p.cost)}</td><td>${stock(p)<=p.low?'<span class="warn">কম স্টক</span>':'<span class="ok">পর্যাপ্ত</span>'}</td></tr>`).join('')||'<tr><td colspan="6">কোনো পণ্য নেই</td></tr>';let units=db.products.reduce((a,p)=>a+stock(p),0),value=db.products.reduce((a,p)=>a+stock(p)*p.cost,0);$('stockKpis').innerHTML=kpi('পণ্যের ধরন',db.products.length)+kpi('মোট ইউনিট',units)+kpi('স্টকের ক্রয়মূল্য',money(value))}
 function kpi(k,v){return `<div class="card kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`}
 function renderDashboard(){let units=db.products.reduce((a,p)=>a+stock(p),0),stockVal=db.products.reduce((a,p)=>a+stock(p)*p.cost,0),todayIssues=db.issues.filter(i=>i.date===today()),todayValue=todayIssues.reduce((a,i)=>a+issueTotal(i),0),due=db.srs.reduce((a,s)=>a+srTotals(s).due,0),profit=db.issues.reduce((a,i)=>a+issueProfit(i),0);$('kpis').innerHTML=kpi('মোট পণ্য',db.products.length)+kpi('বর্তমান স্টক',units)+kpi('আজকের নেট মাল দেওয়ার মূল্য',money(todayValue))+kpi('SR-দের মোট পাওনা',money(due))+kpi('স্টকের ক্রয়মূল্য',money(stockVal))+kpi('আনুমানিক মোট লাভ',money(profit));let low=db.products.filter(p=>stock(p)<=p.low);$('lowStock').innerHTML=low.length?low.map(p=>`<div>${esc(p.name)} — ${stock(p)} ইউনিট <span class="warn">(সীমা ${p.low})</span></div>`).join(''):'সব পণ্যের স্টক সীমার ওপরে আছে।';$('recent').innerHTML=db.issues.slice(0,5).map(i=>`<div>${esc(sr(i.srId)?.name)} · ${esc(product(i.productId)?.name)} · ${i.date} · ${money(issueTotal(i))}</div>`).join('')||'এখনো কোনো লেনদেন নেই।'}
-function renderSr(){ $('srRows').innerHTML=db.srs.map(s=>{let t=srTotals(s);return `<tr><td>${esc(s.name)}</td><td>${esc(s.mobile)}</td><td>${money(s.openingDue)}</td><td>${money(t.issued)}</td><td>${money(t.paid)}</td><td><b>${money(t.due)}</b></td></tr>`}).join('')||'<tr><td colspan="6">কোনো SR নেই</td></tr>'}
+function renderSr(){
+ $('srRows').innerHTML=db.srs.map(s=>{
+  let t=srTotals(s);
+  return `<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.mobile)}</td><td>${money(t.previous)}</td><td>${money(t.issued)}</td><td>${money(t.total)}</td><td>${money(t.paid)}</td><td><b>${money(t.due)}</b></td></tr>`;
+ }).join('')||'<tr><td colspan="7">কোনো SR নেই</td></tr>';
+ let running={};
+ db.srs.forEach(s=>running[s.id]=t=>t);
+ let runningDue={};
+ db.srs.forEach(s=>runningDue[s.id]=Number(s.openingDue||0));
+ let paymentList=[...db.payments].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.id||'').localeCompare(b.id||''));
+ paymentList.forEach(p=>{runningDue[p.srId]=(runningDue[p.srId]??0)-Number(p.amount||0)});
+ // Show each payment with the outstanding balance after that payment, based on all recorded issues up to that date.
+ $('paymentRows').innerHTML=[...db.payments].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(p=>{
+  let person=sr(p.srId);
+  let dueAtDate=person?Number(person.openingDue||0)+db.issues.filter(i=>i.srId===p.srId&&(i.date||'')<=(p.date||'')).reduce((sum,i)=>sum+issueTotal(i),0)-db.payments.filter(x=>x.srId===p.srId&&(x.date||'')<=(p.date||'')).reduce((sum,x)=>sum+Number(x.amount||0),0):0;
+  return `<tr><td>${esc(p.date)}</td><td>${esc(person?.name||'অজানা SR')}</td><td>${money(p.amount)}</td><td>${esc(p.note||'—')}</td><td>${money(Math.max(0,dueAtDate))}</td></tr>`;
+ }).join('')||'<tr><td colspan="5">এখনো কোনো পেমেন্ট নেই</td></tr>';
+}
 function renderIssues(){ $('issueRows').innerHTML=db.issues.map(i=>`<tr><td>${i.date}</td><td>${esc(sr(i.srId)?.name)}</td><td>${esc(product(i.productId)?.name)}</td><td>${i.qty}</td><td>${issuedReturn(i.id)}</td><td>${netIssue(i)}</td><td>${money(i.rate)}</td><td>${money(issueTotal(i))}</td><td>${money(issueProfit(i))}</td></tr>`).join('')||'<tr><td colspan="9">কোনো হিসাব নেই</td></tr>'}
 function renderReturns(){ $('returnRows').innerHTML=db.returns.map(r=>{let i=db.issues.find(x=>x.id===r.issueId);return `<tr><td>${r.date}</td><td>${esc(sr(i?.srId)?.name)}</td><td>${esc(product(i?.productId)?.name)}</td><td>${r.qty}</td><td>${esc(r.note)}</td></tr>`}).join('')||'<tr><td colspan="5">কোনো ফেরত নেই</td></tr>'}
 function renderPurchases(){$('purchaseRows').innerHTML=db.purchases.map(p=>`<tr><td>${p.date}</td><td>${esc(product(p.productId)?.name)}</td><td>${p.qty}</td><td>${money(p.cost)}</td><td>${money(p.qty*p.cost)}</td></tr>`).join('')||'<tr><td colspan="5">কোনো ক্রয় নেই</td></tr>'}
@@ -127,6 +159,27 @@ function downloadStock(){csvDownload('rfl-stock-report.csv',[['পণ্য','�
 function downloadReport(){let from=$('fromDate').value,to=$('toDate').value,filter=$('reportSr').value,list=db.issues.filter(i=>(!from||i.date>=from)&&(!to||i.date<=to)&&(!filter||i.srId===filter));csvDownload('rfl-sr-report.csv',[['তারিখ','SR','পণ্য','দেওয়া','ফেরত','নেট','রেট','মোট','লাভ'],...list.map(i=>[i.date,sr(i.srId)?.name,product(i.productId)?.name,i.qty,issuedReturn(i.id),netIssue(i),i.rate,issueTotal(i),issueProfit(i)])])}
 function backupData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='rfl-getwell-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 dateDefaults();renderAll();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.log('Service worker registration failed',err))); }
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+ window.addEventListener('load', async () => {
+  try {
+   const reg = await navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'});
+   await reg.update();
+   if (reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'});
+   reg.addEventListener('updatefound', () => {
+    const worker = reg.installing;
+    if (worker) worker.addEventListener('statechange', () => {
+     if (worker.state === 'installed' && navigator.serviceWorker.controller) worker.postMessage({type:'SKIP_WAITING'});
+    });
+   });
+   let refreshing = false;
+   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!refreshing) { refreshing = true; location.reload(); }
+   });
+   document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') reg.update().catch(()=>{});
+   });
+  } catch(err) { console.log('Service worker registration failed',err); }
+ });
+}
 </script>
 </body></html>
